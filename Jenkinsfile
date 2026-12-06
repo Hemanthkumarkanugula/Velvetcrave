@@ -32,7 +32,9 @@ pipeline {
         ) {
                sh '''
                   mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                    -Dsonar.projectKey=velvetcrave
+                    -Dsonar.projectKey=velvetcrave \
+                    -Dsonar.qualitygate.wait=true \
+                    -Dsonar.qualitygate.timeout=300
                   '''
         }
     }
