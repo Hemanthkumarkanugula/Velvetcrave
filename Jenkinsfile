@@ -24,6 +24,21 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv(
+                    installationName: 'SonarQube',
+                    credentialsId: 'velvetcrave-sonar-token'
+        ) {
+               sh '''
+                  mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                    -Dsonar.projectKey=velvetcrave
+                  '''
+        }
+    }
+}
+            
+
         stage('Archive WAR') {
             steps {
                 archiveArtifacts artifacts: 'target/velvetcrave.war', fingerprint: true
@@ -31,3 +46,4 @@ pipeline {
         }
     }
 }
+
