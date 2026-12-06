@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # VelvetCrave
 
 A black-and-copper Indian food delivery demo with a Java 21 servlet, JSP menu,
@@ -23,3 +24,7 @@ The pipeline builds and archives the WAR.
 
 On Tomcat 10.1 with Java 21, deploy `target/velvetcrave.war`. Open
 `/velvetcrave/` for the menu and `/velvetcrave/health` for the health check.
+=======
+# Velvetcrave
+A modern food ordering web platform designed for browsing curated menus, exploring rich flavors, and satisfying every craving in a few clicks.
+>>>>>>> origin/main
